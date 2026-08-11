@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 
-const API_BASE = 'https://corrective-rag-crag-chatbot-for-document.onrender.com'
+const API_BASE = 'https://corrective-rag-crag-chatbot-for-document-534z.onrender.com'
 
 function splitResponse(fullResponse) {
   const match = fullResponse.match(/<think>([\s\S]*?)<\/think>/)

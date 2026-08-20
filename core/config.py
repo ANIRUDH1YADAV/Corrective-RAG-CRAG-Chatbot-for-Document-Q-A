@@ -17,8 +17,8 @@ TOP_K_DOCUMENTS = int(os.getenv("TOP_K_DOCUMENTS", 5))
 TOP_K_WEB_RESULTS = int(os.getenv("TOP_K_WEB_RESULTS", 3))
 
 # Models
-GENERATOR_MODEL = os.getenv("GENERATOR_MODEL", "qwen/qwen3-32b")
-EVALUATOR_MODEL = os.getenv("EVALUATOR_MODEL", "llama-3.1-8b-instant")
+GENERATOR_MODEL = os.getenv("GENERATOR_MODEL", "qwen/qwen3.6-27b")
+EVALUATOR_MODEL = os.getenv("EVALUATOR_MODEL", "openai/gpt-oss-120b")
 
 # Embedding
 EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"

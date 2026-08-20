@@ -12,15 +12,14 @@ st.set_page_config(
     layout="wide"
 )
 
-# Your deployed FastAPI backend on Render
-BACKEND_URL = (
-    "https://corrective-rag-crag-chatbot-for-document-534z.onrender.com"
-)
+# Local FastAPI backend
+BACKEND_URL = "http://127.0.0.1:8000"
 
 QUERY_URL = f"{BACKEND_URL}/query"
 UPLOAD_URL = f"{BACKEND_URL}/upload"
 INDEXED_FILES_URL = f"{BACKEND_URL}/indexed-files"
 THRESHOLDS_URL = f"{BACKEND_URL}/thresholds"
+HEALTH_URL = f"{BACKEND_URL}/health"
 
 
 # ============================================================
@@ -115,6 +114,7 @@ def format_sources(sources):
                 formatted.append(
                     f"{source_name}\n{url}"
                 )
+
             else:
                 formatted.append(
                     str(source_name)
@@ -176,6 +176,27 @@ def get_thresholds():
         }
 
 
+def check_backend_health():
+    """
+    Check whether the local FastAPI backend is running.
+    """
+
+    try:
+        response = requests.get(
+            HEALTH_URL,
+            timeout=5
+        )
+
+        response.raise_for_status()
+
+        data = response.json()
+
+        return data.get("status") == "ok"
+
+    except requests.exceptions.RequestException:
+        return False
+
+
 # ============================================================
 # Session State
 # ============================================================
@@ -205,6 +226,8 @@ if not st.session_state.indexed_files:
 
 
 thresholds = get_thresholds()
+
+backend_is_healthy = check_backend_health()
 
 
 # ============================================================
@@ -338,9 +361,14 @@ st.sidebar.divider()
 
 st.sidebar.write("**Backend**")
 
-st.sidebar.success(
-    "Connected to Render API"
-)
+if backend_is_healthy:
+    st.sidebar.success(
+        "Connected to local FastAPI"
+    )
+else:
+    st.sidebar.error(
+        "FastAPI backend is not running"
+    )
 
 
 # ============================================================

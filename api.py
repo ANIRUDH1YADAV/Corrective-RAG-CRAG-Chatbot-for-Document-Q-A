@@ -24,7 +24,7 @@ app = FastAPI(title="Corrective RAG API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # TODO: replace with your Vercel URL once deployed
+    allow_origins=["*"],
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -34,8 +34,6 @@ app.add_middleware(
 # IN-MEMORY INDEXED FILE TRACKING
 # ============================================================
 
-# Keeps track of currently indexed filenames.
-# This state exists only for the lifetime of the server process.
 _indexed_files = []
 
 
@@ -62,7 +60,7 @@ def query(request: QueryRequest):
     """
     Process a user's question through the Corrective RAG pipeline.
 
-    The actual RAG workflow is handled by:
+    Flow:
 
         api.py
             ↓
@@ -71,8 +69,6 @@ def query(request: QueryRequest):
         LangGraph
             ↓
         retrieval / evaluation / processing / generation
-
-    The API layer only receives the request and returns the result.
     """
 
     answer, sources, trace = answer_query(
@@ -94,49 +90,39 @@ def query(request: QueryRequest):
 async def upload_documents(files: list[UploadFile] = File(...)):
     """
     Clear the existing vector collection and index all uploaded files.
-
-    Each uploaded file is:
-        1. Saved temporarily
-        2. Parsed into text
-        3. Added to the vector store
-        4. Removed from the temporary filesystem
     """
 
     global _indexed_files
 
-    # Clear existing indexed documents.
     reset_collection()
-
-    # Reset tracked filenames.
     _indexed_files = []
 
     for file in files:
 
-        # Preserve the uploaded file's extension.
         suffix = Path(file.filename).suffix
-
-        # Read uploaded file contents.
         contents = await file.read()
 
-        # Create a temporary file.
-        with tempfile.NamedTemporaryFile(
-            delete=False,
-            suffix=suffix
-        ) as tmp:
-
-            tmp.write(contents)
-            tmp_path = tmp.name
+        tmp_path = None
 
         try:
-            # Convert the document into plain text.
+            # Create temporary file.
+            with tempfile.NamedTemporaryFile(
+                delete=False,
+                suffix=suffix
+            ) as tmp:
+
+                tmp.write(contents)
+                tmp_path = tmp.name
+
+            # Load and parse document.
             text = load_document(tmp_path)
 
         finally:
-            # Always remove the temporary file,
-            # even if document loading raises an exception.
-            os.unlink(tmp_path)
+            # Remove temporary file.
+            if tmp_path and os.path.exists(tmp_path):
+                os.unlink(tmp_path)
 
-        # Add document to the vector store.
+        # Add document to vector store.
         add_document(
             doc_id=file.filename,
             text=text,
@@ -145,7 +131,6 @@ async def upload_documents(files: list[UploadFile] = File(...)):
             }
         )
 
-        # Track the successfully indexed filename.
         _indexed_files.append(file.filename)
 
     return {
@@ -159,10 +144,6 @@ async def upload_documents(files: list[UploadFile] = File(...)):
 
 @app.get("/indexed-files")
 def get_indexed_files():
-    """
-    Return the filenames currently tracked as indexed.
-    """
-
     return {
         "indexed_files": _indexed_files
     }
@@ -174,44 +155,25 @@ def get_indexed_files():
 
 @app.get("/thresholds")
 def get_thresholds():
-    """
-    Return the current Corrective RAG threshold configuration.
-
-    Environment variables override the defaults.
-    """
-
     return {
         "upper_threshold": float(
-            os.getenv(
-                "UPPER_THRESHOLD",
-                8.0
-            )
+            os.getenv("UPPER_THRESHOLD", 8.0)
         ),
         "lower_threshold": float(
-            os.getenv(
-                "LOWER_THRESHOLD",
-                3.0
-            )
+            os.getenv("LOWER_THRESHOLD", 3.0)
         ),
         "strip_threshold": float(
-            os.getenv(
-                "STRIP_THRESHOLD",
-                5.0
-            )
+            os.getenv("STRIP_THRESHOLD", 5.0)
         ),
     }
 
 
 # ============================================================
-# HEALTH CHECK ENDPOINT
+# HEALTH CHECK
 # ============================================================
 
 @app.get("/health")
 def health():
-    """
-    Basic health-check endpoint.
-    """
-
     return {
         "status": "ok"
     }

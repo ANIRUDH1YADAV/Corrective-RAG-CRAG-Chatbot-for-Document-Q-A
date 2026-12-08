@@ -27,7 +27,7 @@ st.set_page_config(
 # Configuration
 # ============================================================
 
-BACKEND_URL = os.getenv("BACKEND_URL", "http://127.0.0.1:8000").rstrip("/")
+BACKEND_URL = os.getenv("BACKEND_URL", "https://corrective-rag-chatbot-for-document-q-a-1.onrender.com").rstrip("/")
 QUERY_TIMEOUT = 300  # the full CRAG pipeline can take a while
 DEFAULT_TIMEOUT = 30
 ACCEPTED_TYPES = ["pdf", "docx", "txt"]

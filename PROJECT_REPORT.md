@@ -737,7 +737,7 @@ Important variables read by `core/config.py`:
 - `TOP_K_WEB_RESULTS`: default `3`.
 - `GENERATOR_MODEL`: default `qwen/qwen3.8-27b`.
 - `EVALUATOR_MODEL`: default `openai/gpt-oss-20b`.
-- `OFFLINE_EVALUATOR_MODEL`: default `qwen/qwen3.8-27b`.
+- `OFFLINE_EVALUATOR_MODEL`: default `openai/gpt-oss-20b`.
 - `EMBEDDING_MODEL`: default `gemini-embedding-001`.
 - `EMBEDDING_DIMENSION`: default `1024`.
 - `HISTORY_MAX_TURNS`: default `10`.

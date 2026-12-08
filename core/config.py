@@ -22,7 +22,7 @@ GENERATOR_MODEL = os.getenv("GENERATOR_MODEL", "qwen/qwen3.8-27b")
 EVALUATOR_MODEL = os.getenv("EVALUATOR_MODEL", "openai/gpt-oss-20b")
 OFFLINE_EVALUATOR_MODEL = os.getenv(
 	"OFFLINE_EVALUATOR_MODEL",
-	"qwen/qwen3.8-27b"
+	"openai/gpt-oss-20b"
 )
 
 # Embedding

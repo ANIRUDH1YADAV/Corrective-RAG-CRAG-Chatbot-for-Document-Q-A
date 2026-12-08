@@ -177,7 +177,7 @@ All configurable through environment variables:
 | Embeddings | `gemini-embedding-001` (1024 dimensions) | Google Gemini |
 | Retrieval grading, sentence filtering, query rewriting | `openai/gpt-oss-20b` | Groq |
 | Answer generation | `qwen/qwen3.8-27b` | Groq |
-| Offline evaluation judge | set by `OFFLINE_EVALUATOR_MODEL` | Groq |
+| Offline evaluation judge | `openai/gpt-oss-20b` | Groq |
 
 ## Data Stores
 

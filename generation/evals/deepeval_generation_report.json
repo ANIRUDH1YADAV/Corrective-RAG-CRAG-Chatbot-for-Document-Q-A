@@ -1,0 +1,414 @@
+{
+  "queries_evaluated": 11,
+  "metric_errors": 0,
+  "metrics": {
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.764187,
+    "correctness": 1.0
+  },
+  "cases": [
+    {
+      "query": "How does the runtime grader classify a retrieved result with a score of 8 or higher?",
+      "expected_output": "A relevance score of 8 or higher is classified as correct.",
+      "actual_output": "The runtime grader classifies a retrieved result with a score of 8 or higher as **Correct**.\n\n**Supporting Citations:**\n\"Correct 8 or higher\" (Source: Context)\n\"When retrieval is classified as correct, the system refines the strongest local result and continues toward answer generation.\" (Source: Context)",
+      "context_source": "pinecone",
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_7",
+        "corrective_rag_project_knowledge_document.pdf_chunk_6",
+        "corrective_rag_project_knowledge_document.pdf_chunk_5"
+      ],
+      "metrics": [
+        {
+          "metric": "Faithfulness",
+          "score": 1.0,
+          "reason": "Great job! The score is 1.00 because there are no contradictions to point out.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Answer Relevancy",
+          "score": 0.6666666666666666,
+          "reason": "The score is 0.67 because the output includes a statement about system behavior that is unrelated to how the runtime grader classifies a retrieved result with a score of 8 or higher, which reduces overall relevance.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output correctly states that a score of 8 or higher is classified as Correct, matching the expected statement. No facts are contradicted, no key facts are omitted, and the response aligns with the evaluation criteria.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "How many local document chunks does the retriever return by default?",
+      "expected_output": "The retriever returns the top five local document chunks by default.",
+      "actual_output": "The retriever returns the top five local document chunks by default.\n\n**Citation:**\n\"For each user question, the retriever queries the Pinecone vector database and returns the top five local document chunks by default.\"",
+      "context_source": "pinecone",
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_5",
+        "corrective_rag_project_knowledge_document.pdf_chunk_7"
+      ],
+      "metrics": [
+        {
+          "metric": "Faithfulness",
+          "score": 1.0,
+          "reason": "Great job! The score is 1.00 because there are no contradictions to point out.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Answer Relevancy",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the answer directly addresses the question about the default number of local document chunks returned by the retriever, with no irrelevant statements present.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output exactly matches the expected output, providing the same fact about the retriever returning the top five local document chunks by default. No contradictions or omissions are present, and the citation does not affect the evaluation.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What does the offline LLM judge evaluate and what scores does it use?",
+      "expected_output": "The offline LLM judge evaluates whether the retrieved context supports the ideal answer. It uses four scores: 0 for unsupported, 1 for weakly supported, 2 for partially supported, and 3 for fully supported.",
+      "actual_output": "Based on the provided context, the offline LLM judge evaluates whether the retrieved context supports the ideal answer. It uses a four-level support score ranging from 0 to 3, where 0 means unsupported, 1 means weakly supported, 2 means partially supported, and 3 means fully supported.\n\n\"Before answering, you may reason step\u2011by\u2011step inside  tags. Then provide your final answer outside those tags.\"\n\"1. Before answering, you may reason step\u2011by\u2011step inside  tags. Then provide your final answer outside those tags.\"\n\"2. **Answer using only the context.** Do not use any external knowledge.\"\n\"3. If the context does **not** contain enough information to answer the question, say: \\\"I don't have enough information to answer this.\\\"\"\n\"4. At the end of your answer, **cite the exact sentences from the context** that support your answer. Use quotation marks and, if available, mention the source document name.\"\n\"del whether the context supports the ideal answer.\"\n\"The offline judge uses a four-level support score: Score Meaning 0 Unsupported 1 Weakly supported 2 Partially supported 3 Fully supported\"\n\"The offline evaluation harness is separate from the runtime CRAG grader. It takes a test question, an ideal answer, and the retrieved context, then asks an evaluator language model whether the context supports the ideal answer.\"",
+      "context_source": "pinecone",
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_7",
+        "corrective_rag_project_knowledge_document.pdf_chunk_6",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_1"
+      ],
+      "metrics": [
+        {
+          "metric": "Faithfulness",
+          "score": 1.0,
+          "reason": "Great job! The score is 1.00 because there are no contradictions to point out.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Answer Relevancy",
+          "score": 0.2727272727272727,
+          "reason": "The score is 0.27 because the output contains multiple irrelevant instructions and repetitions that do not address the question about what the offline LLM judge evaluates or the scores it uses. These extraneous statements dilute the relevance, preventing a higher score.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output correctly states that the offline LLM judge evaluates whether the retrieved context supports the ideal answer and uses a four\u2011level support score of 0 to 3, matching the expected output exactly. No facts are omitted or contradicted.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What does the system do when retrieval is classified as incorrect?",
+      "expected_output": "When retrieval is incorrect, the system rewrites the question and performs a web search.",
+      "actual_output": "When retrieval is classified as incorrect, the system rewrites the question and performs a web search.\n\nCitation: \"When retrieval is incorrect, the system rewrites the question and performs a web search.\" (Corrective Retrieval)",
+      "context_source": "pinecone",
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_4",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_7",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0"
+      ],
+      "metrics": [
+        {
+          "metric": "Faithfulness",
+          "score": 1.0,
+          "reason": "Great job! The score is 1.00 because there are no contradictions to point out.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Answer Relevancy",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the response fully addressed the question without any irrelevant statements, so it cannot be higher.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output matches the expected output exactly, including the key fact that the system rewrites the question and performs a web search when retrieval is incorrect. No contradictions or omissions are present, and the citation does not affect the evaluation.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What happens after a document is uploaded?",
+      "expected_output": "After upload, the application extracts the text, splits it into chunks, creates vector embeddings, and stores the embeddings in Pinecone.",
+      "actual_output": "After a document is uploaded, the application extracts the document text, splits the text into chunks, creates vector embeddings, and stores the embeddings in Pinecone.\n\n\"Document Upload and Indexing\nThe application accepts PDF, DOCX, and TXT documents. After upload, the application extracts the\ndocument text, splits the text into chunks, creates vector embeddings, and stores the embeddings\nin Pinecone.\"",
+      "context_source": "pinecone",
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0",
+        "corrective_rag_project_knowledge_document.pdf_chunk_8",
+        "corrective_rag_project_knowledge_document.pdf_chunk_6"
+      ],
+      "metrics": [
+        {
+          "metric": "Faithfulness",
+          "score": 1.0,
+          "reason": "Great job! The score is 1.00 because there are no contradictions to point out.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Answer Relevancy",
+          "score": 0.8,
+          "reason": "The score is 0.80 because the answer correctly explains what happens after a document is uploaded, but it also includes an irrelevant statement about accepted file formats, which does not address the question. Removing that unrelated detail would raise the score, but as it stands the answer is still largely relevant, hence 0.80.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output fully matches the expected output, providing all required facts without contradiction or omission.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What is the capital of Australia?",
+      "expected_output": "I don't have enough information to answer this.",
+      "actual_output": "I don't have enough information to answer this.\n\n\"The application is a Corrective Retrieval-Augmented Generation (CRAG) chatbot for document question answering.\"",
+      "context_source": "pinecone",
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_7",
+        "corrective_rag_project_knowledge_document.pdf_chunk_5",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0"
+      ],
+      "metrics": [
+        {
+          "metric": "Faithfulness",
+          "score": 1.0,
+          "reason": "Great job! The score is 1.00 because there are no contradictions to point out.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Answer Relevancy",
+          "score": 0.0,
+          "reason": "The score is 0.00 because the response contains no information about Australia\u2019s capital and instead offers unrelated statements about lacking information and describing a chatbot type, which are irrelevant to the question.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output matches the expected answer and includes no contradictory facts. The additional sentence does not affect alignment per the evaluation rules.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What is the default model used for final answer generation?",
+      "expected_output": "The default final answer generator model is qwen/qwen3.6-27b.",
+      "actual_output": "The default model used for final answer generation is **qwen/qwen3.6-27b**.\n\n**Supporting sentences from the context:**\n*   \"The final answer generator receives the constructed context and the original question.\"\n*   \"Its default model is qwen/qwen3.6-27b.\"",
+      "context_source": "pinecone",
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_5",
+        "corrective_rag_project_knowledge_document.pdf_chunk_4",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_8"
+      ],
+      "metrics": [
+        {
+          "metric": "Faithfulness",
+          "score": 1.0,
+          "reason": "Great job! The score is 1.00 because there are no contradictions to point out.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Answer Relevancy",
+          "score": 0.6666666666666666,
+          "reason": "The score is 0.67 because the answer includes a statement about the role of the final answer generator that is not directly relevant to identifying the default model, but it still provides some context. However, it does not specify which model is used, so the relevance cannot be higher.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output correctly states the default model as qwen/qwen3.6-27b, matching the expected output exactly. No facts are contradicted, no key facts are omitted, and the response aligns with the test case requirements.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which document formats can the application accept?",
+      "expected_output": "The application accepts PDF, DOCX, and TXT documents.",
+      "actual_output": "The application accepts PDF, DOCX, and TXT documents.\n\n**Citations:**\n\"The application accepts PDF, DOCX, and TXT documents.\" (Source: Document Upload and Indexing)",
+      "context_source": "pinecone",
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_7",
+        "corrective_rag_project_knowledge_document.pdf_chunk_8"
+      ],
+      "metrics": [
+        {
+          "metric": "Faithfulness",
+          "score": 1.0,
+          "reason": "Great job! The score is 1.00 because there are no contradictions to point out.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Answer Relevancy",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the response directly addresses the question about which document formats the application can accept, with no irrelevant content. No higher score is needed as the answer is fully relevant and complete.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output exactly matches the expected output, providing all required facts without contradiction or omission.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which framework orchestrates the CRAG workflow?",
+      "expected_output": "The CRAG workflow is implemented with LangGraph.",
+      "actual_output": "The CRAG workflow is orchestrated by LangGraph.\n\n\"The CRAG workflow is implemented with LangGraph.\" (Source: Context)",
+      "context_source": "pinecone",
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_5",
+        "corrective_rag_project_knowledge_document.pdf_chunk_6",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_8"
+      ],
+      "metrics": [
+        {
+          "metric": "Faithfulness",
+          "score": 1.0,
+          "reason": "Great job! The score is 1.00 because there are no contradictions to point out.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Answer Relevancy",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the answer directly addresses the question without any irrelevant statements, providing a clear and concise response.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output correctly states that the CRAG workflow is implemented with LangGraph, matching the expected statement. No contradictory facts are present, and all key facts from the expected output are included.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which service is used for the web-search fallback?",
+      "expected_output": "The web-search fallback uses the Tavily search service.",
+      "actual_output": "The service used for the web-search fallback is Tavily.\n\nQuote: \"The web fallback uses the rewritten query with the Tavily search service.\" (Corrective RAG Project Knowledge Document 1)",
+      "context_source": "pinecone",
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_4",
+        "corrective_rag_project_knowledge_document.pdf_chunk_8",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2"
+      ],
+      "metrics": [
+        {
+          "metric": "Faithfulness",
+          "score": 1.0,
+          "reason": "Great job! The score is 1.00 because there are no contradictions to point out.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Answer Relevancy",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the answer directly addresses the question without any irrelevant statements, providing a clear and concise response.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output correctly states that the web-search fallback uses Tavily, matching the expected statement. No facts are omitted or contradicted, and the response aligns fully with the evaluation criteria.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which vector database stores the document embeddings?",
+      "expected_output": "The document embeddings are stored in Pinecone.",
+      "actual_output": "Pinecone stores the document embeddings.\n\n**Supporting Citations:**\n*   \"The application extracts the document text, splits the text into chunks, creates vector embeddings, and stores the embeddings in Pinecone.\" (Document Upload and Indexing)\n*   \"For each user question, the retriever queries the Pinecone vector database and returns the top five local document chunks by default.\" (Retrieval and Runtime Grading)",
+      "context_source": "pinecone",
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0",
+        "corrective_rag_project_knowledge_document.pdf_chunk_5",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3"
+      ],
+      "metrics": [
+        {
+          "metric": "Faithfulness",
+          "score": 1.0,
+          "reason": "Great job! The score is 1.00 because there are no contradictions to point out.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Answer Relevancy",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the answer directly addresses the question without any irrelevant statements, providing a clear and concise response.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output correctly states that Pinecone stores the document embeddings, matching the expected output exactly. No facts are contradicted, no key facts are omitted, and the response aligns with the test case requirements.",
+          "success": true,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "generator_model": "qwen/qwen3.8-27b",
+  "judge": {
+    "model": "openai/gpt-oss-20b",
+    "calls": 88,
+    "total_tokens": 55071,
+    "quota_error": null
+  }
+}

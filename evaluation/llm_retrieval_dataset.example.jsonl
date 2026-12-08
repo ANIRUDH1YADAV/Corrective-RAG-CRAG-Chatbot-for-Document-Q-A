@@ -1,0 +1,3 @@
+# Replace these examples with questions and verified ideal answers for your corpus.
+{"query": "What is the refund policy?", "ideal_answer": "The refund policy is described in the relevant policy document."}
+{"query": "How long is the warranty?", "ideal_answer": "The warranty duration is stated in the product documentation."}

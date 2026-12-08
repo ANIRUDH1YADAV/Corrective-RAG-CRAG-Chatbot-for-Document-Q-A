@@ -1,35 +1,24 @@
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+
 def chunk_text(text: str, chunk_size: int = 500, overlap: int = 50) -> list:
     """
-    Split text into overlapping chunks of approximately `chunk_size` characters.
-    Tries to break at sentence boundaries.
+    Split text into overlapping chunks of up to `chunk_size` characters using
+    recursive character splitting.
+    Tries paragraph breaks first, then sentence ends, then line breaks, then
+    words, so chunks follow the document's structure where possible.
     """
     if not text:
         return []
-    
-    import nltk
-    try:
-        nltk.data.find("tokenizers/punkt")
-    except LookupError:
-        nltk.download("punkt")
-    
-    sentences = nltk.sent_tokenize(text)
-    chunks = []
-    current_chunk = ""
-    
-    for sent in sentences:
-        # If adding this sentence exceeds chunk_size, start a new chunk
-        if len(current_chunk) + len(sent) > chunk_size and current_chunk:
-            chunks.append(current_chunk.strip())
-            # Overlap: keep last `overlap` characters from current chunk
-            overlap_text = current_chunk[-overlap:] if overlap > 0 else ""
-            current_chunk = overlap_text + " " + sent
-        else:
-            if current_chunk:
-                current_chunk += " " + sent
-            else:
-                current_chunk = sent
-    
-    if current_chunk:
-        chunks.append(current_chunk.strip())
-    
-    return chunks
+
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=chunk_size,
+        chunk_overlap=overlap,
+        # Sentence ends come before single newlines: PDF extraction puts a
+        # "\n" at the end of every visual line, which is often mid-sentence.
+        separators=["\n\n", ". ", "\n", " ", ""],
+        # Keep the period with the sentence it ends, not the next chunk.
+        keep_separator="end",
+        length_function=len,
+    )
+    return [chunk.strip() for chunk in splitter.split_text(text) if chunk.strip()]

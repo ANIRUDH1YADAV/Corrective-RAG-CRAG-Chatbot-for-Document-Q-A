@@ -1,0 +1,5 @@
+{
+  "_note": "USD per 1M tokens. Fill in from https://groq.com/pricing for every model in core/config.py (GENERATOR_MODEL, EVALUATOR_MODEL). Models left null are reported as unpriced.",
+  "qwen/qwen3.8-27b": {"input_per_million": null, "output_per_million": null},
+  "openai/gpt-oss-20b": {"input_per_million": null, "output_per_million": null}
+}

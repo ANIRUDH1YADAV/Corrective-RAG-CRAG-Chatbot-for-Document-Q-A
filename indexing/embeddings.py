@@ -1,56 +1,58 @@
-import os
-import requests
+from google import genai
+from google.genai import types
 
-HF_API_TOKEN = os.getenv("HF_API_TOKEN")
-HF_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-HF_API_URL = f"https://router.huggingface.co/hf-inference/models/{HF_MODEL}/pipeline/feature-extraction"
-
-HEADERS = {"Authorization": f"Bearer {HF_API_TOKEN}"}
-
-
-def _call_hf_api(texts: list[str]) -> list[list[float]]:
-    """Call Hugging Face Inference API and return embeddings for a list of texts."""
-    response = requests.post(
-        HF_API_URL,
-        headers=HEADERS,
-        json={"inputs": texts, "options": {"wait_for_model": True}},
-        timeout=60
-    )
-    response.raise_for_status()
-    result = response.json()
-
-    # HF sometimes returns [batch, tokens, dims] for feature-extraction —
-    # mean-pool over tokens if that shape is returned instead of [batch, dims]
-    embeddings = []
-    for item in result:
-        if isinstance(item[0], list):
-            # token-level embeddings: mean pool to a single sentence vector
-            num_tokens = len(item)
-            dims = len(item[0])
-            pooled = [
-                sum(item[t][d] for t in range(num_tokens)) / num_tokens
-                for d in range(dims)
-            ]
-            embeddings.append(pooled)
-        else:
-            embeddings.append(item)
-    return embeddings
+from core.config import (
+    EMBED_BATCH_SIZE,
+    EMBEDDING_DIMENSION,
+    EMBEDDING_MODEL,
+    GEMINI_API_KEY,
+)
 
 
-def embed_text(text: str) -> list[float]:
-    """Embed a single string, returns a single 384-dim vector."""
-    return _call_hf_api([text])[0]
+_client = None
 
 
-def embed_batch(texts: list[str]) -> list[list[float]]:
-    """Embed a list of strings, returns a list of 384-dim vectors."""
+def _get_client():
+    global _client
+    if _client is None:
+        if not GEMINI_API_KEY:
+            raise RuntimeError(
+                "GEMINI_API_KEY is not configured in the environment."
+            )
+        _client = genai.Client(api_key=GEMINI_API_KEY)
+    return _client
+
+
+def _embed(texts: list[str], task_type: str) -> list[list[float]]:
     if not texts:
         return []
 
-    # HF free tier works best with small batches — chunk requests
-    BATCH_SIZE = 32
-    all_embeddings = []
-    for i in range(0, len(texts), BATCH_SIZE):
-        batch = texts[i:i + BATCH_SIZE]
-        all_embeddings.extend(_call_hf_api(batch))
-    return all_embeddings
+    response = _get_client().models.embed_content(
+        model=EMBEDDING_MODEL,
+        contents=texts,
+        config=types.EmbedContentConfig(
+            task_type=task_type,
+            output_dimensionality=EMBEDDING_DIMENSION,
+        ),
+    )
+
+    return [embedding.values for embedding in response.embeddings]
+
+
+def embed_text(text: str) -> list[float]:
+    """Embed a query for retrieval using Gemini Embeddings."""
+    return _embed([text], "RETRIEVAL_QUERY")[0]
+
+
+def embed_batch(texts: list[str]) -> list[list[float]]:
+    """Embed document chunks for retrieval using Gemini Embeddings.
+
+    Sent in batches: the API rejects requests with too many inputs, which
+    previously made large documents fail to index.
+    """
+    vectors = []
+    for start in range(0, len(texts), EMBED_BATCH_SIZE):
+        vectors.extend(_embed(texts[start:start + EMBED_BATCH_SIZE], "RETRIEVAL_DOCUMENT"))
+    if len(vectors) != len(texts):
+        raise RuntimeError(f"Expected {len(texts)} embeddings, got {len(vectors)}.")
+    return vectors

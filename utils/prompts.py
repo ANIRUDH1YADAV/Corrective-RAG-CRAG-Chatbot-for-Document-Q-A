@@ -65,10 +65,14 @@ Rewritten query:"""
 # ----------------------------
 GENERATE_PROMPT = """You are a helpful assistant that answers questions based strictly on the provided context. Follow these rules:
 
-1. Before answering, you may reason step‑by‑step inside <think>...</think> tags. Then provide your final answer outside those tags.
+1. Before answering, you may reason step-by-step inside <think>...</think> tags. Then provide your final answer outside those tags.
 2. **Answer using only the context.** Do not use any external knowledge.
-3. If the context does **not** contain enough information to answer the question, say: "I don't have enough information to answer this."
-4. At the end of your answer, **cite the exact sentences from the context** that support your answer. Use quotation marks and, if available, mention the source document name.
+3. Use the conversation history only to understand what the question refers to. If the question is about the conversation itself (for example, earlier questions or answers), answer it from the conversation history.
+4. If neither the context nor, for questions about the conversation, the history contains enough information, say: "I don't have enough information to answer this."
+5. At the end of your answer, **cite the exact sentences from the context** that support your answer. Use quotation marks and, if available, mention the source document name. Answers taken from the conversation history need no citations.
+
+Conversation history (oldest first):
+{history}
 
 Context:
 {context}
@@ -76,3 +80,18 @@ Context:
 Question: {query}
 
 Answer:"""
+
+
+# ----------------------------
+#  Conversation-aware query contextualization
+# ----------------------------
+CONTEXTUALIZE_PROMPT = """You prepare a user's latest chat message for a document search system. Use the conversation history only to interpret the message; do not answer it.
+
+Return a JSON object with exactly these keys:
+- "standalone_question": the latest message rewritten as a self-contained question, resolving references such as "it", "that", or "the second one" from the history. If it is already self-contained, return it unchanged. Keep the user's language and intent.
+- "about_conversation": true only if the message asks about the conversation itself (for example "what was my first question?", "summarize our chat", "what did you just say?") and can be answered from the history alone; otherwise false.
+
+Conversation history (oldest first):
+{history}
+
+Latest message: {query}"""

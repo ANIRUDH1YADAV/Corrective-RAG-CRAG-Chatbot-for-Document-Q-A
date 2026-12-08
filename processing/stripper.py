@@ -1,10 +1,11 @@
 import nltk
 
-# Ensure punkt is downloaded
-try:
-    nltk.data.find("tokenizers/punkt")
-except LookupError:
-    nltk.download("punkt")
+# Ensure NLTK sentence-tokenizer resources are available.
+for resource in ("punkt", "punkt_tab"):
+    try:
+        nltk.data.find(f"tokenizers/{resource}")
+    except LookupError:
+        nltk.download(resource, quiet=True)
 
 def split_sentences(text: str) -> list:
     """Split text into sentence strips."""

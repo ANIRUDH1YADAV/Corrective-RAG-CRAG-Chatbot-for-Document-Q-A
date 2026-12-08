@@ -1,0 +1,7 @@
+# One JSON object per line. "context" is optional:
+#   - without it, context is retrieved live from Pinecone (top-k chunks);
+#   - with it, the generator is tested on that fixed context only.
+# Use the generator's refusal text as ideal_answer for unanswerable questions.
+{"query": "What is the refund policy?", "ideal_answer": "Refunds are issued within 30 days of purchase."}
+{"query": "How long is the warranty?", "ideal_answer": "The warranty lasts two years.", "context": ["All products include a two-year limited warranty."]}
+{"query": "Who won the 2010 World Cup?", "ideal_answer": "I don't have enough information to answer this.", "context": ["All products include a two-year limited warranty."]}

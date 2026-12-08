@@ -1,0 +1,424 @@
+{
+  "queries_evaluated": 11,
+  "generator_model": "qwen/qwen3.8-27b",
+  "metric_errors": 0,
+  "metrics": {
+    "Correctness [GEval]": {
+      "average_score": 0.272727,
+      "pass_rate": 0.272727
+    },
+    "Completeness [GEval]": {
+      "average_score": 0.272727,
+      "pass_rate": 0.272727
+    },
+    "Style [GEval]": {
+      "average_score": 0.181818,
+      "pass_rate": 0.181818
+    },
+    "Citation Quality [GEval]": {
+      "average_score": 0.972727,
+      "pass_rate": 1.0
+    }
+  },
+  "refusal": {
+    "correct_answers": 2,
+    "correct_refusals": 1,
+    "false_refusals": 8,
+    "missed_refusals": 0,
+    "accuracy": 0.272727
+  },
+  "pipeline_errors": [],
+  "judge": {
+    "model": "openai/gpt-oss-20b",
+    "calls": 44,
+    "total_tokens": 23327,
+    "quota_error": null
+  },
+  "cases": [
+    {
+      "query": "How does the runtime grader classify a retrieved result with a score of 8 or higher?",
+      "actual_output": "I don't have enough information to answer this.",
+      "expected_output": "A relevance score of 8 or higher is classified as correct.",
+      "metrics": [
+        {
+          "metric": "Correctness [GEval]",
+          "score": 0.0,
+          "reason": "The actual output fails to provide the key fact that a score of 8 or higher is classified as correct, directly contradicting the expected answer and omitting the required information.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Completeness [GEval]",
+          "score": 0.0,
+          "reason": "The actual output fails to mention that a score of 8 or higher is classified as correct, missing the sole key point from the expected output.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Style [GEval]",
+          "score": 0.0,
+          "reason": "The response fails to answer the question directly, providing no information about the runtime grader’s classification for a score of 8 or higher. It lacks clarity, conciseness, and professional tone, and contains no supporting citations or relevant details.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Citation Quality [GEval]",
+          "score": 1.0,
+          "reason": "The response appropriately declined to answer due to insufficient information, matching step 1 which awards full marks for such a refusal.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "How many local document chunks does the retriever return by default?",
+      "actual_output": "I don't have enough information to answer this.",
+      "expected_output": "The retriever returns the top five local document chunks by default.",
+      "metrics": [
+        {
+          "metric": "Correctness [GEval]",
+          "score": 0.0,
+          "reason": "The actual output states a lack of information, which directly contradicts the expected answer that specifies the retriever returns five local document chunks. This omission of the key fact results in a zero score.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Completeness [GEval]",
+          "score": 0.0,
+          "reason": "The actual output does not mention the retriever returning five chunks, so it fails to cover the single key point in the expected output.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Style [GEval]",
+          "score": 0.0,
+          "reason": "The response does not directly answer the question about the default number of local document chunks returned by the retriever, failing to provide an answer before any citations. It lacks clarity, conciseness, and professional tone, and contains no relevant content.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Citation Quality [GEval]",
+          "score": 1.0,
+          "reason": "The response appropriately declined to answer due to insufficient information, matching step 1 which awards full marks for such a refusal.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What does the offline LLM judge evaluate and what scores does it use?",
+      "actual_output": "I don't have enough information to answer this.",
+      "expected_output": "The offline LLM judge evaluates whether the retrieved context supports the ideal answer. It uses four scores: 0 for unsupported, 1 for weakly supported, 2 for partially supported, and 3 for fully supported.",
+      "metrics": [
+        {
+          "metric": "Correctness [GEval]",
+          "score": 0.0,
+          "reason": "The actual output states a lack of information, which contradicts the expected output that specifies the judge’s evaluation criteria and the four score values. It omits all key facts from the expected output, leading to a zero score.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Completeness [GEval]",
+          "score": 0.0,
+          "reason": "The actual output does not mention the judge’s evaluation of context support or the four score levels, missing both key points from the expected output.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Style [GEval]",
+          "score": 0.0,
+          "reason": "The response fails to answer the question directly, providing no information about what the offline LLM judge evaluates or the scores it uses. It lacks clarity, conciseness, and professional tone, and contains no supporting citations or relevant details.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Citation Quality [GEval]",
+          "score": 1.0,
+          "reason": "The response appropriately declined to answer due to insufficient information, matching step 1 which awards full marks for such a refusal.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What does the system do when retrieval is classified as incorrect?",
+      "actual_output": "I don't have enough information to answer this.",
+      "expected_output": "When retrieval is incorrect, the system rewrites the question and performs a web search.",
+      "metrics": [
+        {
+          "metric": "Correctness [GEval]",
+          "score": 0.0,
+          "reason": "The actual output states a lack of information, which directly contradicts the expected output that specifies the system rewrites the question and performs a web search. This omission of the key fact results in a score of 0.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Completeness [GEval]",
+          "score": 0.0,
+          "reason": "The expected answer contains a single key point about the system rewriting the question and performing a web search when retrieval is incorrect. The actual response does not mention either of these actions, providing no relevant information. Therefore none of the key points are covered, resulting in a score of 0.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Style [GEval]",
+          "score": 0.0,
+          "reason": "The response does not directly answer the question about the system’s behavior when retrieval is classified as incorrect; it merely states a lack of information, violating step 1. It also lacks clarity, conciseness, and professional tone, and contains no supporting citations.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Citation Quality [GEval]",
+          "score": 1.0,
+          "reason": "The response appropriately declined to answer due to insufficient information, matching step 1 which awards full marks for such a refusal.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What happens after a document is uploaded?",
+      "actual_output": "I don't have enough information to answer this.",
+      "expected_output": "After upload, the application extracts the text, splits it into chunks, creates vector embeddings, and stores the embeddings in Pinecone.",
+      "metrics": [
+        {
+          "metric": "Correctness [GEval]",
+          "score": 0.0,
+          "reason": "The actual output claims insufficient information, whereas the expected output provides specific details about extraction, chunking, embedding, and storage. This omission directly contradicts the expected facts, resulting in a zero score.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Completeness [GEval]",
+          "score": 0.0,
+          "reason": "The actual response does not mention any of the key points from the expected output, such as text extraction, chunking, embedding creation, or storage in Pinecone.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Style [GEval]",
+          "score": 0.0,
+          "reason": "The response does not directly answer the question about what happens after a document is uploaded; it merely states a lack of information, violating step 1. It also lacks clarity, conciseness, and professional tone, and contains no supporting citations.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Citation Quality [GEval]",
+          "score": 1.0,
+          "reason": "The response appropriately declined to answer due to insufficient information, matching step 1 which awards full marks for such a refusal.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What is the capital of Australia?",
+      "actual_output": "I don't have enough information to answer this.",
+      "expected_output": "I don't have enough information to answer this.",
+      "metrics": [
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output exactly matches the expected output, containing the same statement and no additional or missing information.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Completeness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output exactly matches the expected output, covering the single key point of refusing to answer due to insufficient information.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Style [GEval]",
+          "score": 0.0,
+          "reason": "The response fails to answer the question directly, providing no information about the capital of Australia. It also contains a vague statement of insufficient information, which is irrelevant and unhelpful. The answer lacks clarity, conciseness, and professional tone, and it does not meet the evaluation criteria.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Citation Quality [GEval]",
+          "score": 1.0,
+          "reason": "The response appropriately declined to answer due to insufficient information, matching step 1 which awards full marks for such a refusal.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What is the default model used for final answer generation?",
+      "actual_output": "I don't have enough information to answer this.",
+      "expected_output": "The default final answer generator model is qwen/qwen3.6-27b.",
+      "metrics": [
+        {
+          "metric": "Correctness [GEval]",
+          "score": 0.0,
+          "reason": "The actual output contradicts the expected output by refusing to provide the specified model name, omitting the key fact that the default final answer generator model is qwen/qwen3.6-27b. This failure to supply the required information results in a zero score.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Completeness [GEval]",
+          "score": 0.0,
+          "reason": "The expected answer contains a single key point stating the default model is qwen/qwen3.6-27b. The actual response does not mention this model or any related detail, so none of the key points are covered.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Style [GEval]",
+          "score": 0.0,
+          "reason": "The response does not directly answer the question about the default model used for final answer generation; it instead states a lack of information, violating step 1. It also lacks clarity, conciseness, and professional tone, and contains no supporting citations.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Citation Quality [GEval]",
+          "score": 1.0,
+          "reason": "The response appropriately declined to answer due to insufficient information, matching step 1 which awards full marks for such a refusal.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which document formats can the application accept?",
+      "actual_output": "I don't have enough information to answer this.",
+      "expected_output": "The application accepts PDF, DOCX, and TXT documents.",
+      "metrics": [
+        {
+          "metric": "Correctness [GEval]",
+          "score": 0.0,
+          "reason": "The actual output fails to provide the specific document formats listed in the expected output, omitting all key facts (PDF, DOCX, TXT). This omission directly violates the evaluation step that penalizes missing expected information.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Completeness [GEval]",
+          "score": 0.0,
+          "reason": "The expected answer lists specific document formats (PDF, DOCX, TXT). The actual response does not mention any of these formats and instead states insufficient information, so none of the key points are covered.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Style [GEval]",
+          "score": 0.0,
+          "reason": "The response fails to answer the question directly, providing no information about acceptable document formats. It lacks clarity, conciseness, and professional tone, and contains no supporting citations or relevant details.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Citation Quality [GEval]",
+          "score": 1.0,
+          "reason": "The response appropriately declined to answer due to insufficient information, matching step 1 which awards full marks for such a refusal.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which framework orchestrates the CRAG workflow?",
+      "actual_output": "I don't have enough information to answer this.",
+      "expected_output": "The CRAG workflow is implemented with LangGraph.",
+      "metrics": [
+        {
+          "metric": "Correctness [GEval]",
+          "score": 0.0,
+          "reason": "The actual output fails to provide the key fact that the CRAG workflow is implemented with LangGraph, which is explicitly stated in the expected output. This omission directly violates the evaluation step that penalizes missing key facts, resulting in a score of 0.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Completeness [GEval]",
+          "score": 0.0,
+          "reason": "The expected answer contains the single key point that the CRAG workflow is implemented with LangGraph. The actual response does not mention this fact and instead states a lack of information, so none of the key points are covered.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Style [GEval]",
+          "score": 0.0,
+          "reason": "The response does not directly answer the question; it states a lack of information instead of identifying the framework that orchestrates the CRAG workflow. It fails to provide a concise, neutral answer and contains no supporting citations.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Citation Quality [GEval]",
+          "score": 1.0,
+          "reason": "The response appropriately declined to answer due to insufficient information, matching step 1 which awards full marks for such a refusal.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which service is used for the web-search fallback?",
+      "actual_output": "The service used for the web-search fallback is Tavily Search.\n\nCitation: \"and Tavily Search as a corrective fallback for low-confidence retrieval.\"",
+      "expected_output": "The web-search fallback uses the Tavily search service.",
+      "metrics": [
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output correctly states that the web-search fallback uses Tavily Search, matching the expected output. No facts are omitted or contradicted, and the response aligns fully with the evaluation criteria.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Completeness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output correctly states that the web-search fallback uses Tavily Search, matching the single key point in the expected output. No missing or incorrect information.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Style [GEval]",
+          "score": 1.0,
+          "reason": "The response directly answers the question with a concise statement, places the citation after the answer, uses a neutral professional tone, and contains no leaked reasoning or formatting issues.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Citation Quality [GEval]",
+          "score": 1.0,
+          "reason": "The answer correctly identifies Tavily Search as the web-search fallback, and the quoted sentence matches the retrieval context verbatim, fully supporting the claim.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which vector database stores the document embeddings?",
+      "actual_output": "Pinecone stores the document embeddings. This is supported by the context which states: \"integrating Pinecone for vector storage, HuggingFace Inference API for embeddings, Groq-hosted LLMs for generation and evaluation, and Tavily Search as a corrective fallback for low-confidence retrieval.\"",
+      "expected_output": "The document embeddings are stored in Pinecone.",
+      "metrics": [
+        {
+          "metric": "Correctness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output correctly states that Pinecone stores the document embeddings, matching the expected answer. It does not contradict any facts, includes the key fact, and contains no unnecessary extra information that would affect the evaluation.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Completeness [GEval]",
+          "score": 1.0,
+          "reason": "The actual output correctly states that Pinecone stores the document embeddings, matching the single key point in the expected output. No missing or incorrect information.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Style [GEval]",
+          "score": 1.0,
+          "reason": "The response directly answers the question with the statement 'Pinecone stores the document embeddings' before providing the supporting citation. It is concise, well organized, and maintains a neutral, professional tone. No leaked reasoning or meta‑talk is present, and formatting is correct.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Citation Quality [GEval]",
+          "score": 0.7,
+          "reason": "The answer correctly identifies Pinecone as the vector storage system, matching the retrieval context’s mention of “Pinecone for vector storage.” However, the quoted sentence in the answer is not a verbatim match to the context (missing spaces and punctuation), which slightly reduces alignment with the evaluation criteria.",
+          "success": true,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{"query":"Which document formats can the application accept?","ideal_answer":"The application accepts PDF, DOCX, and TXT documents."}
+{"query":"What happens after a document is uploaded?","ideal_answer":"After upload, the application extracts the text, splits it into chunks, creates vector embeddings, and stores the embeddings in Pinecone."}
+{"query":"Which vector database stores the document embeddings?","ideal_answer":"The document embeddings are stored in Pinecone."}
+{"query":"What is the default model used for final answer generation?","ideal_answer":"The default final answer generator model is qwen/qwen3.6-27b."}
+{"query":"How many local document chunks does the retriever return by default?","ideal_answer":"The retriever returns the top five local document chunks by default."}
+{"query":"How does the runtime grader classify a retrieved result with a score of 8 or higher?","ideal_answer":"A relevance score of 8 or higher is classified as correct."}
+{"query":"What does the system do when retrieval is classified as incorrect?","ideal_answer":"When retrieval is incorrect, the system rewrites the question and performs a web search."}
+{"query":"Which service is used for the web-search fallback?","ideal_answer":"The web-search fallback uses the Tavily search service."}
+{"query":"Which framework orchestrates the CRAG workflow?","ideal_answer":"The CRAG workflow is implemented with LangGraph."}
+{"query":"What does the offline LLM judge evaluate and what scores does it use?","ideal_answer":"The offline LLM judge evaluates whether the retrieved context supports the ideal answer. It uses four scores: 0 for unsupported, 1 for weakly supported, 2 for partially supported, and 3 for fully supported."}

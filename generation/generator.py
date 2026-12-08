@@ -2,10 +2,10 @@ from core.groq_client import get_groq_client
 from core.config import GENERATOR_MODEL
 from utils.prompts import GENERATE_PROMPT
 
-def generate_answer(query: str, context: str) -> str:
+def generate_answer(query: str, context: str, history: str = "(none)") -> str:
     """Produce final answer using the generator model."""
     client = get_groq_client()
-    prompt = GENERATE_PROMPT.format(query=query, context=context)
+    prompt = GENERATE_PROMPT.format(query=query, context=context, history=history)
     
     completion = client.chat.completions.create(
         model=GENERATOR_MODEL,

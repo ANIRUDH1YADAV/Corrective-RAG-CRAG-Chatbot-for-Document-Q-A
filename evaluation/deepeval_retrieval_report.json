@@ -1,0 +1,776 @@
+{
+  "queries_evaluated": 10,
+  "metric_errors": 0,
+  "metrics_by_k": {
+    "1": {
+      "contextual_recall": 0.85,
+      "contextual_precision": 0.9
+    },
+    "3": {
+      "contextual_recall": 1.0,
+      "contextual_precision": 0.95
+    },
+    "5": {
+      "contextual_recall": 1.0,
+      "contextual_precision": 1.0
+    }
+  },
+  "cases": [
+    {
+      "query": "How does the runtime grader classify a retrieved result with a score of 8 or higher?",
+      "k": 1,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_2"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output is fully supported by the retrieval context, with every sentence directly attributable to the relevant node(s) in the context.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 0.0,
+          "reason": "The score is 0.00 because the only node in the retrieval contexts is ranked first and its reason states that it does not mention how scores of 8 or higher are classified, making it an irrelevant node that should be ranked lower than any relevant ones.",
+          "success": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "How many local document chunks does the retriever return by default?",
+      "k": 1,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_2"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output directly matches the content of node 1 in the retrieval context, confirming perfect recall.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the single node ranked first contains the exact answer: \"the retriever queries the Pinecone vector database and returns the top five local document chunks by default\", which directly addresses the question. No irrelevant nodes are ranked higher, so the precision is perfect.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What does the offline LLM judge evaluate and what scores does it use?",
+      "k": 1,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_7"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output\u2019s description of the LLM judge\u2019s scoring system is fully supported by node 1 in the retrieval context, which explicitly lists the four scores and their meanings.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the single node ranked first contains the relevant information: \"The context states that the offline LLM judge evaluates whether the retrieved context supports the ideal answer and uses a four\u2011level support score (0, 1, 2, 3). This directly matches the expected output description.\" Since there are no irrelevant nodes to rank lower, the precision is perfect.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What does the system do when retrieval is classified as incorrect?",
+      "k": 1,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_3"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 0.0,
+          "reason": "The score is 0.00 because none of the nodes in the retrieval context mention rewriting the question or performing a web search when retrieval is incorrect.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the single node (rank 1) is relevant and there are no irrelevant nodes to rank lower, so all relevant nodes are already at the top.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What happens after a document is uploaded?",
+      "k": 1,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_1"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output is fully supported by node 1 in the retrieval context, which explicitly describes the extraction, chunking, embedding creation, and storage in Pinecone.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the single node ranked first contains the relevant information: \"After upload, the application extracts the document text, splits the text into chunks, creates vector embeddings, and stores the embeddings in Pinecone,\" which directly answers the question. No irrelevant nodes are present to lower the precision.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What is the default model used for final answer generation?",
+      "k": 1,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_5"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output correctly cites the node in the retrieval context that states the default final answer generator model is qwen/qwen3.6-27b, matching the information in node 1 of the retrieval context.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the first node (rank 1) contains the exact statement \"Its default model is qwen/qwen3.6-27b\", which directly matches the expected answer, and there are no irrelevant nodes ranked higher than it.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which document formats can the application accept?",
+      "k": 1,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_1"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output directly matches the content of node 1 in the retrieval context, confirming perfect recall.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the single node ranked first is relevant and there are no irrelevant nodes to rank lower, resulting in perfect contextual precision.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which framework orchestrates the CRAG workflow?",
+      "k": 1,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_5"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output directly matches the content of node 1 in the retrieval context, confirming perfect recall.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the first node (rank 1) contains the reason \"The context explicitly states \"The CRAG workflow is implemented with LangGraph.\" which directly answers the question,\" and there are no irrelevant nodes ranked higher than this relevant node.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which service is used for the web-search fallback?",
+      "k": 1,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_4"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 0.5,
+          "reason": "The score is 0.50 because the sentence in the expected output is partially supported by node 1 in the retrieval context, but the overall context lacks sufficient detail to fully justify the claim, leading to a moderate recall.",
+          "success": false,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the first node (rank 1) contains the exact answer: \"The web fallback uses the rewritten query with the Tavily search service.\" This node is highly relevant, and there are no irrelevant nodes ranked above it, ensuring perfect contextual precision.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which vector database stores the document embeddings?",
+      "k": 1,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_1"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the sentence \"The document embeddings are stored in Pinecone.\" is directly supported by node 1 in the retrieval context, which states that the embeddings are stored in Pinecone.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the single node ranked first contains the statement \"creates vector embeddings, and stores the embeddings in Pinecone,\" which directly supports the answer that the document embeddings are stored in Pinecone. Since there are no irrelevant nodes ranked higher, the contextual precision is perfect.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "How does the runtime grader classify a retrieved result with a score of 8 or higher?",
+      "k": 3,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_7"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output\u2019s single sentence is fully supported by node 2 in the retrieval context, which explicitly states that a relevance score of 8 or higher is classified as correct.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the relevant nodes (node 1 and node 2) are ranked above the irrelevant node (node 3). The first node\u2019s reason, \"The first document states that retrieved chunks are scored on a 0\u2011to\u201110 relevance scale, which is relevant to understanding how scores are assigned,\" and the second node\u2019s reason, \"The second document explicitly says \"Correct 8 or higher\", directly answering the question about classification,\" both support the query, while the third node\u2019s reason, \"The third document discusses support scores for answers and does not mention the 8\u2011point threshold, so it is not useful for this question,\" indicates irrelevance. Thus all relevant nodes are correctly positioned above the irrelevant one, yielding perfect contextual precision. ",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "How many local document chunks does the retriever return by default?",
+      "k": 3,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output directly matches the content of node 1 in the retrieval context, confirming perfect recall.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the top-ranked node (node 1) contains the exact answer, while the lower-ranked nodes (nodes 2 and 3) are irrelevant. The first node explicitly states \"the retriever queries the Pinecone vector database and returns the top five local document chunks by default,\" ensuring all relevant information is ranked above the irrelevant nodes.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What does the offline LLM judge evaluate and what scores does it use?",
+      "k": 3,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_7",
+        "corrective_rag_project_knowledge_document.pdf_chunk_6",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output\u2019s sentences are fully supported by the retrieval context, as indicated by the supportive reasons linked to node 1 in the retrieval context.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the first two nodes (rank 1 and rank 2) are relevant and are ranked above the only irrelevant node (rank 3). The first node\u2019s reason states \"The first context explicitly states that the offline LLM judge evaluates whether the retrieved context supports the ideal answer and lists the four support scores (0,1,2,3).\" and the second node\u2019s reason says \"The second context mentions that the offline evaluation harness takes a test question, an ideal answer, and the retrieved context, and asks an evaluator language model whether the context supports the ideal answer,\" both directly match the query, while the third node\u2019s reason indicates it is irrelevant. Thus all relevant nodes are correctly positioned at the top, yielding perfect contextual precision. ",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What does the system do when retrieval is classified as incorrect?",
+      "k": 3,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_4",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output is fully supported by node 2 in the retrieval context, which explicitly states that when retrieval is incorrect, the system rewrites the question and performs a web search.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 0.5,
+          "reason": "The score is 0.50 because the only relevant node is the second one, while the first node is irrelevant \u2013 the first node\u2019s reason states it \u201cdoes not describe what the system does when retrieval is classified as incorrect.\u201d Thus the relevant node is ranked lower than an irrelevant node, limiting the precision to 0.50.",
+          "success": false,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What happens after a document is uploaded?",
+      "k": 3,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output is fully supported by node 1 in the retrieval context, which explicitly describes the extraction, chunking, embedding creation, and storage in Pinecone.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the first node (rank 1) clearly states the upload process and subsequent steps, while the second node (rank 2) and third node (rank 3) are irrelevant as they do not mention the upload, extraction, chunking, embedding, or storage steps described in the expected output.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What is the default model used for final answer generation?",
+      "k": 3,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_5",
+        "corrective_rag_project_knowledge_document.pdf_chunk_4",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output directly matches the information in node 1 of the retrieval context, confirming perfect recall.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the relevant node (node 1) is ranked first and the two irrelevant nodes (nodes 2 and 3) are ranked lower. The first node\u2019s reason states \"Its default model is qwen/qwen3.6-27b.\" which directly answers the question, while the other nodes\u2019 reasons explicitly mention that they do not contain the default model information.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which document formats can the application accept?",
+      "k": 3,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output directly matches the content of node 1 in the retrieval context, confirming perfect recall.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the first node (rank 1) contains the exact answer, while the second (rank 2) and third (rank 3) nodes are irrelevant and correctly ranked lower. The first node\u2019s reason states \"The first context explicitly states \"The application accepts PDF, DOCX, and TXT documents,\" which directly answers the question.\"",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which framework orchestrates the CRAG workflow?",
+      "k": 3,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_5",
+        "corrective_rag_project_knowledge_document.pdf_chunk_6",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output directly matches the content of node 1 in the retrieval context, confirming perfect recall.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the first node (rank 1) contains the exact answer, \"The CRAG workflow is implemented with LangGraph,\" while the second (rank 2) and third (rank 3) nodes are irrelevant, as they only discuss evaluation harnesses and project purpose without mentioning the framework. Thus all relevant nodes are ranked higher than irrelevant ones.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which service is used for the web-search fallback?",
+      "k": 3,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_4",
+        "corrective_rag_project_knowledge_document.pdf_chunk_8",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output sentence is fully supported by node 1 in the retrieval context, which explicitly states that the web-search fallback uses the Tavily search service.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the first node (rank 1) contains the exact statement that the web fallback uses the Tavily search service, while the second node (rank 2) and third node (rank 3) do not mention the Tavily service or the web-search fallback, making them irrelevant and correctly ranked lower.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which vector database stores the document embeddings?",
+      "k": 3,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the sentence \"The document embeddings are stored in Pinecone.\" is directly supported by node 1 in the retrieval context, which states that embeddings are stored in Pinecone.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the relevant nodes (first and second) are ranked higher than the irrelevant node (third). The first node explicitly states that embeddings are stored in Pinecone, and the second node confirms that the retriever queries Pinecone, both appearing before the third node which does not mention storage. Thus all relevant nodes are above the irrelevant node, yielding perfect contextual precision.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "How does the runtime grader classify a retrieved result with a score of 8 or higher?",
+      "k": 5,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_7",
+        "corrective_rag_project_knowledge_document.pdf_chunk_6",
+        "corrective_rag_project_knowledge_document.pdf_chunk_5"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output is fully supported by the retrieval context, specifically node 2 which contains the phrase \"Correct 8 or higher\".",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the only relevant node (node 1) is ranked first, while all irrelevant nodes (nodes 2\u20115) are ranked lower. The reason for node 1 states \"The second context explicitly states the classification rule: \"Correct 8 or higher\"\", which directly answers the question. The other nodes\u2019 reasons\u2014\"The first context only describes retrieval and scoring scale but does not mention the 8\u2011point threshold.\", \"The third context discusses support scores and evaluation metrics, not the 8\u2011point classification rule.\", \"The fourth context explains the offline judge and evaluator but does not mention the 8\u2011point threshold.\", and \"The fifth context outlines workflow stages and model defaults, lacking any reference to the 8\u2011point rule.\"\u2014all indicate irrelevance, so the precision remains perfect at 1.00.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "How many local document chunks does the retriever return by default?",
+      "k": 5,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_5",
+        "corrective_rag_project_knowledge_document.pdf_chunk_7"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output directly matches the content of node 1 in the retrieval context, confirming perfect recall.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the relevant node (node 1) is ranked first and all other nodes (nodes 2\u20115) are irrelevant, as indicated by their reasons. The first node explicitly states \"returns the top five local document chunks by default,\" while the remaining nodes discuss unrelated topics such as chunk size, scoring rules, model settings, and evaluation metrics, confirming that the irrelevant nodes are correctly placed lower than the relevant one.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What does the offline LLM judge evaluate and what scores does it use?",
+      "k": 5,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_7",
+        "corrective_rag_project_knowledge_document.pdf_chunk_6",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_1"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because every sentence in the expected output is directly supported by the corresponding node(s) in the retrieval context, demonstrating perfect alignment.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked above all irrelevant nodes (nodes 3, 4, and 5). Node 1 states that the offline LLM judge \"evaluates whether the retrieved context supports the ideal answer\" and lists the four support scores 0\u20133, while node 2 describes the offline evaluation harness and its use of an evaluator language model to assess support. The irrelevant nodes discuss different relevance scales or unrelated processes, so they are correctly placed lower in the ranking.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What does the system do when retrieval is classified as incorrect?",
+      "k": 5,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_4",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_7",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output is fully supported by node 2 in the retrieval context, which explicitly states that when retrieval is incorrect, the system rewrites the question and performs a web search.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the relevant node (first in the list, rank 1) contains the exact statement \"When retrieval is incorrect, the system rewrites the question and performs a web search.\" The other nodes (ranks 2\u20115) are irrelevant as their reasons do not mention rewriting or web search, so all irrelevant nodes are correctly ranked below the relevant one.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What happens after a document is uploaded?",
+      "k": 5,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0",
+        "corrective_rag_project_knowledge_document.pdf_chunk_8",
+        "corrective_rag_project_knowledge_document.pdf_chunk_6"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output is fully supported by node 1 in the retrieval context, which explicitly describes the entire process of extracting text, chunking, embedding, and storing in Pinecone.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the first node (rank 1) contains the exact steps that occur after a document is uploaded\u2014extracting text, chunking, embedding, and storing in Pinecone\u2014while all subsequent nodes (ranks 2\u20115) are irrelevant, as their reasons explicitly state they do not mention the upload or embedding process.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "What is the default model used for final answer generation?",
+      "k": 5,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_5",
+        "corrective_rag_project_knowledge_document.pdf_chunk_4",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_8"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output directly matches the information in node 1 of the retrieval context, confirming the default final answer generator model is qwen/qwen3.6-27b.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the relevant node (first node) is ranked highest and all subsequent nodes (second through fifth) are irrelevant, as indicated by their reasons. The first node explicitly states \"Its default model is qwen/qwen3.6-27b,\" while the other nodes do not mention the default model, ensuring perfect contextual precision.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which document formats can the application accept?",
+      "k": 5,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_7",
+        "corrective_rag_project_knowledge_document.pdf_chunk_8"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output directly matches the content of node 1 in the retrieval context, confirming perfect recall.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the first node in the retrieval contexts explicitly states \"The application accepts PDF, DOCX, and TXT documents,\" placing the relevant information at rank 1, while all subsequent nodes are irrelevant and correctly ranked lower.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which framework orchestrates the CRAG workflow?",
+      "k": 5,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_5",
+        "corrective_rag_project_knowledge_document.pdf_chunk_6",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_8"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output directly matches the content of node 1 in the retrieval context, confirming perfect recall.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the first node (rank 1) contains the explicit statement \"The CRAG workflow is implemented with LangGraph,\" directly answering the question, while all subsequent nodes (ranks 2\u20115) are irrelevant, each lacking a mention of the orchestration framework. Thus the relevant node is ranked highest and all irrelevant nodes are lower, yielding perfect contextual precision.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which service is used for the web-search fallback?",
+      "k": 5,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_4",
+        "corrective_rag_project_knowledge_document.pdf_chunk_8",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3",
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the expected output sentence is fully supported by node 1 in the retrieval context, which explicitly states that the web-search fallback uses the Tavily search service.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the only relevant node (node 1) is ranked first, while all irrelevant nodes (nodes 2\u20115) are ranked lower. The reason for node 1 states \"The first document states \"The web fallback uses the rewritten query with the Tavily search service.\" which directly answers the question.\" This clear relevance at the top ensures perfect contextual precision.",
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    {
+      "query": "Which vector database stores the document embeddings?",
+      "k": 5,
+      "retrieved_chunk_ids": [
+        "corrective_rag_project_knowledge_document.pdf_chunk_1",
+        "corrective_rag_project_knowledge_document.pdf_chunk_2",
+        "corrective_rag_project_knowledge_document.pdf_chunk_0",
+        "corrective_rag_project_knowledge_document.pdf_chunk_5",
+        "corrective_rag_project_knowledge_document.pdf_chunk_3"
+      ],
+      "metrics": [
+        {
+          "metric": "Contextual Recall",
+          "score": 1.0,
+          "reason": "The score is 1.00 because the sentence \"The document embeddings are stored in Pinecone.\" is directly supported by node 1 in the retrieval context, which states that the embeddings are stored in Pinecone.",
+          "success": true,
+          "error": null
+        },
+        {
+          "metric": "Contextual Precision",
+          "score": 1.0,
+          "reason": "The score is 1.00 because all relevant nodes (nodes 1 and 2) are ranked higher than the irrelevant nodes (nodes 3, 4, and 5). The first node states \"the application extracts the document text, splits the text into chunks, creates vector embeddings, and stores the embeddings in Pinecone,\" and the second node mentions \"the retriever queries the Pinecone vector database,\" clearly indicating Pinecone as the storage. The remaining nodes do not mention the storage location, so they are correctly placed lower in the ranking.",
+          "success": true,
+          "error": null
+        }
+      ]
+    }
+  ],
+  "judge": {
+    "model": "openai/gpt-oss-20b",
+    "calls": 120,
+    "total_tokens": 88480,
+    "quota_error": null
+  }
+}
